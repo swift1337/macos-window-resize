@@ -15,31 +15,47 @@ A lightweight Swift command-line tool to resize the frontmost window using macOS
 make build
 ```
 
-The binary will be created in the `bin/` directory.
+The binary will be created in the `bin/` directory as `window-resize`.
+
+## Installation
+
+Install to `~/.local/bin` (make sure this directory is in your `$PATH`):
+
+```bash
+make install
+```
+
+This will copy the binary to `~/.local/bin/window-resize`.
 
 ## Usage
 
 ```bash
-./bin/resize [-v|--verbose] [w|width|h|height] [pixels]
+window-resize [-v|--verbose] [w|width|h|height] [pixels]
+```
+
+Or if running locally without installing:
+
+```bash
+./bin/window-resize [-v|--verbose] [w|width|h|height] [pixels]
 ```
 
 ### Examples
 
 ```bash
 # Decrease width by 20px
-./bin/resize w -20
+window-resize w -20
 
 # Increase width by 50px
-./bin/resize width 50
+window-resize width 50
 
 # Decrease height by 30px
-./bin/resize h -30
+window-resize h -30
 
 # Increase height by 100px
-./bin/resize height 100
+window-resize height 100
 
 # Verbose mode (shows debugging info)
-./bin/resize -v w 30
+window-resize -v w 30
 ```
 
 ## Use Cases
@@ -49,7 +65,7 @@ The binary will be created in the `bin/` directory.
 Raycast provides excellent window positioning (left half, right half, maximize, etc.) but lacks granular resizing. This tool fills that gap:
 
 1. Use Raycast to position a window (e.g., left half of screen)
-2. Use this tool to fine-tune the width: `resize w -50`
+2. Use this tool to fine-tune the width: `window-resize w -50`
 3. Perfect window size for your workflow
 
 ### Keyboard Shortcuts
@@ -59,14 +75,21 @@ Create shell scripts or Raycast script commands for quick access:
 ```bash
 # ~/.local/bin/shrink-width
 #!/bin/bash
-resize w -20
+window-resize w -20
 
 # ~/.local/bin/grow-height
 #!/bin/bash
-resize h 40
+window-resize h 40
 ```
 
-Then bind these to keyboard shortcuts in your terminal or automation tool.
+Make sure `~/.local/bin` is in your `$PATH`:
+
+```bash
+# Add to ~/.zshrc or ~/.bashrc
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Then bind these scripts to keyboard shortcuts in your terminal or automation tool.
 
 ## Permissions
 
