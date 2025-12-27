@@ -1,6 +1,7 @@
 # MacOS Window Resize Tool
 
-A lightweight Swift command-line tool to resize the frontmost window using macOS Accessibility APIs. Perfect for complementing Raycast's window management with precise horizontal and vertical resizing.
+A lightweight Swift command-line tool to resize the frontmost window using macOS Accessibility APIs. 
+Perfect for complementing Raycast's window management with precise horizontal and vertical resizing.
 
 ## Features
 
@@ -8,6 +9,23 @@ A lightweight Swift command-line tool to resize the frontmost window using macOS
 - Works with the currently frontmost/active window
 - Maintains window position (adjusts coordinates to keep window centered)
 - Supports both positive (increase) and negative (decrease) values
+
+
+### Examples
+
+```bash
+# Decrease width by 20px
+window-resize w -20
+
+# Increase width by 50px
+window-resize width 50
+
+# Decrease height by 30px
+window-resize h -30
+
+# Increase height by 100px
+window-resize height 100
+```
 
 ## Building
 
@@ -39,30 +57,11 @@ Or if running locally without installing:
 ./bin/window-resize [-v|--verbose] [w|width|h|height] [pixels]
 ```
 
-### Examples
-
-```bash
-# Decrease width by 20px
-window-resize w -20
-
-# Increase width by 50px
-window-resize width 50
-
-# Decrease height by 30px
-window-resize h -30
-
-# Increase height by 100px
-window-resize height 100
-
-# Verbose mode (shows debugging info)
-window-resize -v w 30
-```
-
 ## Use Cases
 
 ### With Raycast
 
-Raycast provides excellent window positioning (left half, right half, maximize, etc.) but lacks granular resizing. This tool fills that gap:
+Raycast provides excellent window positioning (left half, right half, maximize, etc.) but **lacks granular resizing**. This tool fills that gap:
 
 1. Use Raycast to position a window (e.g., left half of screen)
 2. Use this tool to fine-tune the width: `window-resize w -50`
