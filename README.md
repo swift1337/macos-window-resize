@@ -67,6 +67,26 @@ Raycast provides excellent window positioning (left half, right half, maximize, 
 2. Use this tool to fine-tune the width: `window-resize w -50`
 3. Perfect window size for your workflow
 
+
+Example Raycast script:
+```bash
+#!/bin/bash
+
+# Required parameters:
+# @raycast.schemaVersion 1
+# @raycast.title Increase Window Width
+# @raycast.mode silent
+#
+# Optional parameters:
+# @raycast.icon ↔️
+# @raycast.packageName Window Management
+
+BIN_PATH="$HOME/.local/bin"
+WIDTH_INCREMENT="80" # pixels
+
+"$BIN_PATH/window-resize" width "$WIDTH_INCREMENT" 1> /dev/null 2> /dev/null
+```
+
 ### Keyboard Shortcuts
 
 Create shell scripts or Raycast script commands for quick access:
